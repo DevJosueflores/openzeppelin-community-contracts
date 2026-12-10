@@ -1,0 +1,1 @@
+../lib/@openzeppelin-contracts/scripts/get-contracts-metadata.js

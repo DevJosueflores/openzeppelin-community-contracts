@@ -1,0 +1,45 @@
+:github-icon: pass:[<svg class="icon"><use href="#github-icon"/></svg>]
+:IERC7786Attributes: pass:normal[xref:interfaces.adoc#IERC7786Attributes[`IERC7786Attributes`]]
+:xref-IERC7786Attributes-requestRelay-uint256-uint256-address-: xref:interfaces.adoc#IERC7786Attributes-requestRelay-uint256-uint256-address-
+= Interfaces
+
+[.readme-notice]
+NOTE: This document is better viewed at https://docs.openzeppelin.com/contracts/api/interfaces
+
+== List of standardized interfaces
+
+These interfaces are available as `.sol` files. These are useful to interact with third party contracts that implement them.
+
+- {IERC7786Attributes}: Standard attributes for ERC-7786 cross-chain messaging.
+- {IERC7913SignatureVerifier}
+- {IERC7943}: ERC-20 based interface for RWA tokens with account restrictions, asset freezing, and forced transfers.
+- {IERC7969} (`IDKIMRegistry`): Onchain DKIM public key registry interface for email-based authentication.
+
+== Detailed ABI
+
+:requestRelay: pass:normal[xref:#IERC7786Attributes-requestRelay-uint256-uint256-address-[`++requestRelay++`]]
+
+:requestRelay-uint256-uint256-address: pass:normal[xref:#IERC7786Attributes-requestRelay-uint256-uint256-address-[`++requestRelay++`]]
+
+[.contract]
+[[IERC7786Attributes]]
+=== `++IERC7786Attributes++` link:https://github.com/OpenZeppelin/openzeppelin-community-contracts/blob/master/contracts/interfaces/IERC7786Attributes.sol[{github-icon},role=heading-link]
+
+[.hljs-theme-light.nopadding]
+```solidity
+import "@openzeppelin/community-contracts/interfaces/IERC7786Attributes.sol";
+```
+
+Standard attributes for ERC-7786. These attributes may be standardized in different ERCs.
+
+[.contract-index]
+.Functions
+--
+* {xref-IERC7786Attributes-requestRelay-uint256-uint256-address-}[`++requestRelay(value, gasLimit, refundRecipient)++`]
+
+--
+
+[.contract-item]
+[[IERC7786Attributes-requestRelay-uint256-uint256-address-]]
+==== `[.contract-item-name]#++requestRelay++#++(uint256 value, uint256 gasLimit, address refundRecipient)++` [.item-kind]#external#
+

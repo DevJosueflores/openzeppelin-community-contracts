@@ -1,0 +1,74 @@
+diff --git a/README.md b/README.md
+index dbce31e2..074338a3 100644
+--- a/README.md
++++ b/README.md
+@@ -8,6 +8,11 @@
+ > This repository includes community-curated and experimental code that has not been audited and may introduce breaking changes at any time. We recommend
+ > reviewing the [Security](#security) section before using any code from this repository.
+ 
++> [!NOTE]
++> You are looking at the upgradeable variant of OpenZeppelin Community Contracts. Be sure to review the documentation on [Using OpenZeppelin Contracts with Upgrades](https://docs.openzeppelin.com/contracts/upgradeable).
++>
++> This variant is published to the `master-upgradeable` branch. Install it with `forge install OpenZeppelin/openzeppelin-community-contracts@master-upgradeable`.
++
+ ## Overview
+ 
+ This repository contains contracts and libraries in the following categories:
+diff --git a/hardhat.config.ts b/hardhat.config.ts
+index f30ef084..dd373ea1 100644
+--- a/hardhat.config.ts
++++ b/hardhat.config.ts
+@@ -35,6 +35,7 @@ const argv = await yargs()
+ const hardhatRemappings = [
+   '@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/contracts/',
+   'lib/@openzeppelin-contracts-upgradeable/contracts/:@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/contracts/',
++  'lib/openzeppelin-community-contracts/:@openzeppelin/contracts/=node_modules/@openzeppelin/contracts/contracts/',
+ ];
+ 
+ // Configuration
+@@ -59,7 +60,11 @@ export default defineConfig({
+     // remappings.txt entry, so it is a project file that no compilation root imports by name: `npmFilesToBuild` cannot
+     // reach it (HHE901), and being imported is not enough for Hardhat 3 to emit an artifact. Building its directory as
+     // a source directory is what makes those artifacts appear.
+-    sources: [argv.src, 'lib/email-tx-builder/packages/contracts/src/utils'],
++    sources: [
++      argv.src,
++      'lib/openzeppelin-community-contracts/contracts',
++      'lib/email-tx-builder/packages/contracts/src/utils',
++    ],
+   },
+   solidity: {
+     version: argv.compiler,
+@@ -134,7 +139,7 @@ export default defineConfig({
+   exposed: {
+     imports: true,
+     initializers: true,
+-    include: ['contracts/**/*.sol', 'npm:@openzeppelin/contracts/**/*.sol'],
++    include: ['{,lib/openzeppelin-community-contracts/}contracts/**/*.sol', 'npm:@openzeppelin/contracts/**/*.sol'],
+     exclude: ['**/*WithInit.sol'],
+   },
+   docgen: await import('./docs/config.mjs').then(m => m.default),
+diff --git a/package.json b/package.json
+index 641ec406..e02d949e 100644
+--- a/package.json
++++ b/package.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "@openzeppelin/community-contracts",
++  "name": "@openzeppelin/community-contracts-upgradeable",
+   "version": "0.0.1",
+   "description": "Solidity library of smart contracts from the OpenZeppelin Community",
+   "author": "OpenZeppelin Community <maintainers@openzeppelin.org>",
+diff --git a/remappings.txt b/remappings.txt
+index 6e72639e..d9088320 100644
+--- a/remappings.txt
++++ b/remappings.txt
+@@ -1,6 +1,7 @@
+ @openzeppelin/contracts/=lib/@openzeppelin-contracts/contracts/
+ @openzeppelin/contracts-upgradeable/=lib/@openzeppelin-contracts-upgradeable/contracts/
+-@openzeppelin/community-contracts/=contracts/
++@openzeppelin/community-contracts-upgradeable/=contracts/
++@openzeppelin/community-contracts/=lib/openzeppelin-community-contracts/contracts/
+ @axelar-network/axelar-gmp-sdk-solidity/=lib/axelar-gmp-sdk-solidity/
+ @zk-email/email-tx-builder/=lib/email-tx-builder/packages/contracts/
+ @zk-email/contracts/=lib/zk-email-verify/packages/contracts/

@@ -1,0 +1,19 @@
+# This file is an exact copy of lib/@openzeppelin-contracts/.codecov.yml.
+
+comment: off
+github_checks:
+  annotations: false
+coverage:
+  status:
+    patch:
+      default:
+        target: 95%
+        only_pulls: true
+    project:
+      default:
+        threshold: 1%
+ignore:
+  - "test"
+  - "contracts/mocks"
+  - "contracts/vendor"
+  - "contracts-exposed"

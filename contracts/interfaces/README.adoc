@@ -1,0 +1,23 @@
+= Interfaces
+
+[.readme-notice]
+NOTE: This document is better viewed at https://docs.openzeppelin.com/contracts/api/interfaces
+
+== List of standardized interfaces
+
+These interfaces are available as `.sol` files. These are useful to interact with third party contracts that implement them.
+
+- {IERC7786Attributes}: Standard attributes for ERC-7786 cross-chain messaging.
+- {IERC7913SignatureVerifier}
+- {IERC7943}: ERC-20 based interface for RWA tokens with account restrictions, asset freezing, and forced transfers.
+- {IERC7969} (`IDKIMRegistry`): Onchain DKIM public key registry interface for email-based authentication.
+
+== Detailed ABI
+
+{{IERC7786Attributes}}
+
+{{IERC7913SignatureVerifier}}
+
+{{IERC7943}}
+
+{{IERC7969}}
